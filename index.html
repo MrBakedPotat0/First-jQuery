@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <title>jQuery toggleClass() Assignment</title>
+
+   <style>
+      body {
+            background-color: #FAF9F6;
+            font-family: arial, sans-serif;
+            font-size: 100%;
+            margin: 0px;
+      }
+
+      header {
+         background-color: #0769ad;
+         background-image: url(images/logo.jpg);
+         background-size: 15%;
+         background-repeat: no-repeat;
+        background-position: left center;         
+      }
+
+      h1 {
+         font-size: 1.5em;
+         text-align: center;
+         padding: 10px;
+         margin: 0px;
+         padding: 20px;
+      }
+
+      h2 {
+         font-size: 1.25em;
+      }      
+
+      a {
+         color: #0769ad;   
+      }
+
+      #welcome p strong {
+                        color: #0769ad;
+                        font-size: 1.2em;
+      }
+
+      #welcome p:first-of-type {
+                              margin-bottom: 50px;
+      }
+
+      section {
+               margin-bottom: 50px;
+      }
+
+      /* main container */
+      #main {
+         width: 960px;
+         margin: 50px auto;
+         padding: 20px;
+         background-color:  #fff;
+         position: relative;
+         box-sizing: border-box;
+         border-radius: 15px;
+      }
+
+      #loginDiv {
+            width: 300px;
+            position: absolute;
+            left: 650px;
+            top: 6px;
+            z-index: 100;
+      }
+
+      #login {
+         margin: 0;
+         cursor: pointer;
+         background-color: #FAF9F6;
+         padding: 5px 0 2px 5px;
+      }
+
+      #loginDiv {
+                border: 1px solid #808080; 
+       }      
+
+      /* paragraph that shows the text "Login" which is clicked on to show/hide the form */
+      #login:hover{
+            background-color: #0769ad;	
+            color: #FAF9F6;
+      }
+
+      /* form is hidden when the page loads */
+        form {
+               padding: 10px 10px 10px 10px;
+               display: none;	
+               background-color: rgb(255,255,255);
+      }
+
+      /* class to show the form */
+      .show {
+            display: block;	
+         }      
+
+      #loginDiv label {
+                  display: block;
+                  width: 100px;
+                  margin: 0 15px 0 0;
+      }
+
+      #loginDiv input {
+               font-size: 1.2em;
+               border: 1px solid #B0C4DE;
+      }
+
+      #loginDiv input:focus {
+                  background-color: rgb(110,138,195);
+                  border: 2px solid navy;
+      }
+
+      #loginDiv input[type=button] {
+                     width: 100px;
+      }
+
+      #agenda img {
+               float: left;
+               margin-right: 10px;
+               box-shadow: 1px 1px 2px #808080;
+      }
+  
+      footer {
+            text-align: center;
+            margin-bottom: 10px;
+            padding: 20px;
+            clear: left;
+      }      
+
+      footer p {
+           margin-top: 50px;
+                       border-top: 1px solid #808080;
+      }
+  </style>
+  <script  src="https://code.jquery.com/jquery-3.6.0.min.js"
+		 integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+		 crossorigin="anonymous"></script>
+   
+   <script>
+      $(document).ready(function() { //sets sript to load when DOM is ready
+         $("header h1").text("JQJS"); //changes header to JQJS
+         $("#login").click(function() { //click event for login form
+            $(this).next("form").toggleClass("show"); //shows the login form
+         });
+      });
+   </script>
+
+   </head>
+
+   <body>
+    <header>
+       <h1>Add the name of the group here</h1>
+    </header>  
+      
+   <div id="main">
+      
+   <section id="loginDiv">
+         <h2 id="login">Login</h2> <!-- when this is clicked on the below form should be displayed / hidden -->
+         
+         <form>
+            <p>
+               <label for="username">Username:</label>
+               <input type="text" name="username" id="username" maxlength="30">
+            </p>
+         
+            <p>
+               <label for="pw">Password:</label>
+               <input type="password" name="pw" id="pw" maxlength="10">
+            </p>
+         
+            <p>
+               <input type="button" value="Submit">
+            </p>
+      </form>
+   </section>
+
+
+   <section id="welcome">
+      <h2>Welcome to the Local jQuery User Group Website</h2>
+         <p>
+            <strong>Click the login button at the top of the page to login. To become a member please <a href="#">Register</a></strong>
+         </p>
+
+      <h2>About this page layout:</h2>
+      <p>
+      The main element (parent) has 'relative' positioning so that the 'login' container can be absolutley positioned with respect to
+      that main element. Otherwise, it would default to being absolutley positioned with respect to the window.
+      </p>
+      
+      <p>
+         In order for the login panel to be placed on top of the page  we need to use  absolute positioning, otherwise,
+         it would move the rest of the contnet down as done in the FAQ assignment. Technically, absolute positioning takes that element out of
+         the normal flow of the document, so that it is on top of the page. The 'ad' is also absolutely positioned to the same main container.
+   </p>
+   </section>
+
+
+   <section id="agenda">
+      <h2>This week's agenda:</h2>
+      <p><img src="images/image.jpg" alt="user group">There will be a live meeting this Tuesday evening from 7:00pm to 8:00pm PST using our WebEx Conferencing Software.
+         It will be recorded!
+         <br>
+         <br>
+         Please note that the code samples will be available on our GitHub repository.
+      </p>
+   </section>
+
+
+   <footer>
+     <p>Copyright &copy; Local jQuery User Group</p>	
+   </footer>
+
+   </div>  <!-- end main container -->
+
+   </body>
+</html>
